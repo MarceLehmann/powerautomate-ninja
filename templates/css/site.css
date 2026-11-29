@@ -99,7 +99,7 @@ kbd { font-size: .75em; padding: .05em .4em; border: 1px solid var(--line-strong
 .knopf-icon { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; padding: 0 .5rem; border: 0; background: transparent; color: var(--ink); border-radius: var(--r-md); cursor: pointer; gap: .35rem; }
 .knopf-icon:hover { background: var(--surface-2); }
 .knopf-icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.knopf-icon kbd { display: none; }
+.knopf-icon kbd { display: none; white-space: nowrap; }
 [data-nur-js] { display: none !important; }
 html.js [data-nur-js] { display: revert !important; }
 html.js .knopf-icon[data-nur-js], html.js .knopf[data-nur-js] { display: inline-flex !important; }
@@ -120,7 +120,7 @@ html.js [data-ohne-js] { display: none !important; }
 @media (min-width: 600px) { .marke__text b { font-size: 1.3rem; white-space: nowrap; } .marke__text small { font-size: .7rem; } }
 .nav { display: none; }
 .nav ul { display: flex; gap: .2rem; list-style: none; margin: 0; padding: 0; }
-.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .75rem; color: var(--ink); text-decoration: none; font-weight: 500; border-radius: var(--r-md); }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .5rem; color: var(--ink); text-decoration: none; font-weight: 500; border-radius: var(--r-md); white-space: nowrap; }
 .nav a:hover { background: var(--surface-2); }
 .nav a[aria-current] { box-shadow: inset 0 -3px 0 var(--signal); border-radius: 0; }
 .kopf__aktionen { display: flex; align-items: center; gap: .1rem; }
@@ -131,9 +131,9 @@ html.js [data-ohne-js] { display: none !important; }
 .menue__kopf { display: flex; align-items: center; justify-content: space-between; min-height: var(--kopf-h); border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
 .menue ul { list-style: none; margin: 0; padding: 0; }
 .menue li a { display: flex; align-items: center; min-height: 52px; font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
-@media (min-width: 900px) {
+@media (min-width: 1200px) {
   .nav { display: block; }
-  .knopf-icon kbd { display: inline; }
+  .marke { flex-shrink: 0; }
 }
 
 /* Gurtband */
