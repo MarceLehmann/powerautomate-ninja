@@ -72,6 +72,7 @@ node scripts/build.mjs --testphase     Testphase, jede Seite noindex
 node scripts/build.mjs --produktion    Livegang
 node scripts/karten.mjs                Vorschaubilder als PNG
 node scripts/links.mjs [--livegang]    Linkprüfung
+node scripts/regression.mjs [--live]   Gebaute Seiten prüfen, optional auch die Live-URLs
 node scripts/engine-sync.mjs           Abgleich mit copilot-ninja
 ```
 
