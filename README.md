@@ -2,7 +2,7 @@
 
 Name seit 03.11.2026: Power Platform Dojo. Projekt von Marcel Lehmann mit Lernpfaden und Mentoring auf powerplatformdojo.com.
 
-Statische Website (HTML, CSS, JavaScript): Quizfragen, Erklärungen und ein Gürtelweg für Flows in Power Automate, auf Deutsch (/) und Englisch (/en/). Grundlage sind die Tipps auf powerplatformtip.com, jede Technik verlinkt ihren Tipp. Live seit 16.10.2026 unter https://powerautomate.ninja/ (GitHub Pages, Custom Domain, HTTPS erzwungen). Alle Inhalte von Marcel freigegeben, jede Seite indexierbar (ausser 404, Kurzadressen, /heute/ und /dojo/ in beiden Sprachen).
+Statische Website (HTML, CSS, JavaScript): Quizfragen, Erklärungen und ein Gürtelweg für Flows in Power Automate, auf Deutsch (/), Englisch (/en/), Französisch (/fr/) und Italienisch (/it/). Grundlage sind die Tipps auf powerplatformtip.com, jede Technik verlinkt ihren Tipp. Live seit 16.10.2026 unter https://powerautomate.ninja/ (GitHub Pages, Custom Domain, HTTPS erzwungen). Alle Inhalte von Marcel freigegeben, jede Seite indexierbar (ausser 404, Kurzadressen, /heute/ und /dojo/ in beiden Sprachen).
 
 Unabhängige Website von Marcel Lehmann (Handelsname KMUpower), keine Verbindung zu Microsoft.
 
@@ -17,7 +17,7 @@ Unabhängige Website von Marcel Lehmann (Handelsname KMUpower), keine Verbindung
 | Pfad | Inhalt |
 |---|---|
 | `/` | Startseite in fünf Blöcken: Hero, Lizenz-Check Frage 1, Technik des Tages, Gürtelpfad, Absender |
-| `/pruefung/` | Gürtelprüfung (12 Fragen, zwei je Gürtel Weiss bis Braun, zufällig aus dem Pool aller geprüften Tipps, Abbruch bei zwei falschen pro Gürtel, Ergebnisbild, LinkedIn, .ics) |
+| `/pruefung/` | Gürtelprüfung (bis zu 14 Fragen, zwei je Gürtel Weiss bis Schwarz, die letzten zwei bilden die Meisterprüfung, zufällig aus dem Pool aller geprüften Tipps, Abbruch bei zwei falschen pro Gürtel, Ergebnisbild, LinkedIn, .ics) |
 | `/premium/` | Lizenz-Check «Reicht meine Lizenz?», vier Fragen, Quellen nur Microsoft Learn |
 | `/techniken/` | alle Techniken mit Filter (Gürtel, Thema, Lizenz, Stand) und Suche |
 | `/techniken/<slug>/` | Technik: Quiz, Auflösung, Erklärung, Ausdruck, wann ja/nein, Fehler, Lizenz, Link zum Tipp |
@@ -25,7 +25,7 @@ Unabhängige Website von Marcel Lehmann (Handelsname KMUpower), keine Verbindung
 | `/heute/`, `/dojo/` | Technik des Tages, eigener Fortschritt (nur localStorage) |
 | `/<tippnr>/` | Kurzadresse, leitet auf die Technik |
 | `/fr/...`, `/it/...` | französische und italienische Fassung aller Seiten (seit 14.11.2026), gleiche Pfade, Texte aus `data/i18n/<code>.json` |
-| `/en/...` | englische Fassung aller Seiten, gleiche Pfade. Umschalter DE/EN im Kopf, hreflang, Erstbesuch der deutschen Startseite ohne Deutsch in navigator.languages leitet einmalig auf /en/ (Wahl in localStorage fd-lang, nicht für Crawler) |
+| `/en/...` | englische Fassung aller Seiten, gleiche Pfade. Sprachwahl DE/EN/FR/IT im Kopf, hreflang, Erstbesuch der deutschen Startseite ohne Deutsch in navigator.languages leitet einmalig auf /en/ (Wahl in localStorage fd-lang, nicht für Crawler) |
 | `/ueber/`, `/impressum/`, `/datenschutz/`, `/404.html` | |
 
 ## Sprachen (seit 14.11.2026: de, en, fr, it)

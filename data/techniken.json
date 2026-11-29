@@ -1380,7 +1380,7 @@
         ],
         "richtig_index": 0,
         "erklaerungen": [
-          "Adobe PDF Services, Encodian, Muhimbi und Cloudmersive haben kostenlose Kontingente. Ihre Connectoren sind in Power Automate aber meist Premium, darum kann trotzdem eine Premium-Lizenz nötig sein.",
+          "Der Originaltipp unterscheidet das Gratisangebot eines Dienstes von der Lizenz für seinen Connector. Er nennt Adobe PDF Services, Encodian, Nutrient Document Converter (früher Muhimbi PDF) und Cloudmersive.",
           "",
           ""
         ]
@@ -1554,7 +1554,7 @@
       "seite": true,
       "pool": true,
       "quiz": {
-        "frage": "Wozu dienen die zwei ? in outputs('Compose')?[variables('InputValue')]?['Title']?",
+        "frage": "Wozu dienen die zwei ? in outputs('Status_Options')?[outputs('Input_Value')]?['Title']?",
         "antworten": [
           "Sie verhindern einen Fehler bei unbekanntem Schlüssel",
           "Sie markieren die Werte als optionale Eingaben",
@@ -1570,8 +1570,8 @@
       "lernziel": "Du ersetzt Verzweigungen durch Nachschlagen in einem JSON-Objekt.",
       "slug": "json-objekt-statt-switch",
       "titel_de": "JSON-Objekt statt Switch",
-      "ausdruck": "outputs('Compose')?[variables('InputValue')]?['Title']",
-      "kurztext_de": "Ein Switch mit einem Dutzend Fällen oder Bedingungen über drei Ebenen ist schwer zu lesen, und für jeden neuen Fall änderst du den Aufbau des Flows. Oft geht es nur darum, zu einem Schlüssel einen Wert nachzuschlagen. Dafür legst du in einer Compose-Aktion ein JSON-Objekt mit allen Fällen ab, etwa A, B und C mit je Titel und Beschreibung. Den passenden Wert holst du mit einem Ausdruck wie outputs('Compose')?[variables('InputValue')]?['Title']. Die beiden Fragezeichen verhindern einen Fehler, wenn der Schlüssel oder das Feld fehlt. Mit coalesce() setzt du für unbekannte Schlüssel einen Ersatzwert. Neue Fälle ergänzt du im JSON, der Flow selbst bleibt gleich.",
+      "ausdruck": "outputs('Status_Options')?[outputs('Input_Value')]?['Title']",
+      "kurztext_de": "Ein Switch mit einem Dutzend Fällen oder Bedingungen über drei Ebenen ist schwer zu lesen, und für jeden neuen Fall änderst du den Aufbau des Flows. Oft geht es nur darum, zu einem Schlüssel einen Wert nachzuschlagen. Dafür legst du in einer Compose-Aktion ein JSON-Objekt mit allen Fällen ab, etwa A, B und C mit je Titel und Beschreibung. Den passenden Wert holst du mit einem Ausdruck wie outputs('Status_Options')?[outputs('Input_Value')]?['Title']. Die beiden Fragezeichen verhindern einen Fehler, wenn der Schlüssel oder das Feld fehlt. Mit coalesce() setzt du für unbekannte Schlüssel einen Ersatzwert. Neue Fälle ergänzt du im JSON, der Flow selbst bleibt gleich.",
       "wann_ja": "Wenn ein Switch nur Werte nachschlägt: Status, Texte, Adressen oder Einstellungen pro Umgebung.",
       "wann_nein": "Wenn die Fälle unterschiedliche Aktionen auslösen sollen. Dann bleibt Switch das richtige Werkzeug.",
       "fehler": "Unbekannte Schlüssel nicht abfangen. Ohne coalesce() läuft null weiter und fällt erst viel später auf.",
@@ -2485,7 +2485,7 @@
       "lernziel": "Du verhinderst, dass Sonderzeichen Filter und Aufrufe brechen.",
       "slug": "apostrophe-und-sonderzeichen-codieren",
       "titel_de": "Apostrophe und Sonderzeichen richtig codieren",
-      "ausdruck": "replace(variables('varTitle'),'''','''''')",
+      "ausdruck": "",
       "kurztext_de": "Sonderzeichen in Werten brechen Abfragen und Anfragen, weil der Flow sie als Teil der Syntax liest. Welche Lösung passt, hängt davon ab, wohin der Wert geht. In einem OData-Filter wie Title eq 'Tom's Diner' beendet der Apostroph den Text zu früh. Du verdoppelst ihn mit replace(), dann steht in der Abfrage 'Tom''s Diner'. Für Werte in einer URL nutzt du encodeUriComponent(), das Leerzeichen, Fragezeichen und Apostrophe in Prozent-Codes umwandelt. Codierte Werte von aussen liest du mit decodeUriComponent() zurück. Für Text im Body einer JSON-Anfrage baust du das Objekt mit setProperty() und json() auf. Dann maskiert der Flow Anführungszeichen, Backslashes und Zeilenumbrüche selbst.",
       "wann_ja": "Wenn Namen, Titel oder Freitext in Filtern, URLs oder JSON-Anfragen landen.",
       "wann_nein": "Wenn der Wert nur angezeigt oder in ein Feld geschrieben wird und nie Teil einer Abfrage oder URL ist.",

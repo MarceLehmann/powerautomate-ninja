@@ -860,7 +860,7 @@
           "They need no connection in Power Automate"
         ],
         "erklaerungen": [
-          "Adobe PDF Services, Encodian, Muhimbi and Cloudmersive have free tiers. Their connectors in Power Automate are mostly premium, so you may still need a premium license.",
+          "The original tip distinguishes a free offer from a service and the licence for its connector. It lists Adobe PDF Services, Encodian, Nutrient Document Converter (formerly Muhimbi PDF) and Cloudmersive.",
           "",
           ""
         ]
@@ -972,7 +972,7 @@
     },
     "100": {
       "quiz": {
-        "frage": "What are the two ? for in outputs('Compose')?[variables('InputValue')]?['Title']?",
+        "frage": "What are the two ? for in outputs('Status_Options')?[outputs('Input_Value')]?['Title']?",
         "antworten": [
           "They prevent an error when a key is unknown",
           "They mark the values as optional inputs",
@@ -987,7 +987,7 @@
       "lernziel": "You replace branches with a lookup in a JSON object.",
       "thema": "JSON & data conversion",
       "titel": "JSON object instead of Switch",
-      "kurztext": "A Switch with a dozen cases or Conditions nested three levels deep is hard to read, and every new case means changing the structure of the flow. Often the only goal is to look up a value for a key. For that you store a JSON object with all cases in a Compose action, for example A, B and C, each with a title and a description. You get the matching value with an expression like outputs('Compose')?[variables('InputValue')]?['Title']. The two question marks prevent an error when the key or the field is missing. With coalesce() you set a fallback value for unknown keys. You add new cases in the JSON, the flow itself stays the same.",
+      "kurztext": "A Switch with a dozen cases or Conditions nested three levels deep is hard to read, and every new case means changing the structure of the flow. Often the only goal is to look up a value for a key. For that you store a JSON object with all cases in a Compose action, for example A, B and C, each with a title and a description. You get the matching value with an expression like outputs('Status_Options')?[outputs('Input_Value')]?['Title']. The two question marks prevent an error when the key or the field is missing. With coalesce() you set a fallback value for unknown keys. You add new cases in the JSON, the flow itself stays the same.",
       "wann_ja": "When a Switch only looks up values: statuses, texts, addresses or settings per environment.",
       "wann_nein": "When the cases should trigger different actions. Then Switch remains the right tool.",
       "fehler": "Not catching unknown keys. Without coalesce(), null travels on and only surfaces much later.",
