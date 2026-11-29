@@ -1161,7 +1161,7 @@
           "Ils n'ont besoin d'aucune connexion dans Power Automate"
         ],
         "erklaerungen": [
-          "Adobe PDF Services, Encodian, Muhimbi et Cloudmersive proposent des quotas gratuits. Leurs connecteurs sont toutefois le plus souvent premium dans Power Automate, une licence premium peut donc quand même être nécessaire.",
+          "L’astuce distingue l’offre gratuite du service de la licence du connecteur. Elle cite Adobe PDF Services, Encodian, Nutrient Document Converter (anciennement Muhimbi PDF) et Cloudmersive.",
           "",
           ""
         ]
@@ -1273,7 +1273,7 @@
     },
     "100": {
       "quiz": {
-        "frage": "À quoi servent les deux ? dans outputs('Compose')?[variables('InputValue')]?['Title'] ?",
+        "frage": "À quoi servent les deux ? dans outputs('Status_Options')?[outputs('Input_Value')]?['Title'] ?",
         "antworten": [
           "Elles évitent une erreur en cas de clé inconnue",
           "Elles marquent les valeurs comme entrées facultatives",
@@ -1288,7 +1288,7 @@
       "lernziel": "Tu remplaces des branchements par une recherche dans un objet JSON.",
       "thema": "JSON et conversion de données",
       "titel": "Un objet JSON plutôt qu'un Commutateur",
-      "kurztext": "Un Commutateur avec une douzaine de cas, ou des conditions sur trois niveaux, est difficile à lire, et pour chaque nouveau cas tu modifies la structure du flux. Souvent, il s'agit seulement de retrouver une valeur à partir d'une clé. Pour cela, tu ranges dans une action Composer un objet JSON avec tous les cas, par exemple A, B et C avec un titre et une description chacun. Tu récupères la valeur voulue avec une expression comme outputs('Compose')?[variables('InputValue')]?['Title']. Les deux points d'interrogation évitent une erreur quand la clé ou le champ manque. Avec coalesce(), tu définis une valeur de remplacement pour les clés inconnues. Tu ajoutes les nouveaux cas dans le JSON, le flux lui-même reste identique.",
+      "kurztext": "Un Commutateur avec une douzaine de cas, ou des conditions sur trois niveaux, est difficile à lire, et pour chaque nouveau cas tu modifies la structure du flux. Souvent, il s'agit seulement de retrouver une valeur à partir d'une clé. Pour cela, tu ranges dans une action Composer un objet JSON avec tous les cas, par exemple A, B et C avec un titre et une description chacun. Tu récupères la valeur voulue avec une expression comme outputs('Status_Options')?[outputs('Input_Value')]?['Title']. Les deux points d'interrogation évitent une erreur quand la clé ou le champ manque. Avec coalesce(), tu définis une valeur de remplacement pour les clés inconnues. Tu ajoutes les nouveaux cas dans le JSON, le flux lui-même reste identique.",
       "wann_ja": "Quand un Commutateur ne fait que chercher des valeurs : statuts, textes, adresses ou réglages par environnement.",
       "wann_nein": "Quand les cas doivent déclencher des actions différentes. Le Commutateur reste alors le bon outil.",
       "fehler": "Ne pas gérer les clés inconnues. Sans coalesce(), null continue son chemin et ne se remarque que bien plus tard.",

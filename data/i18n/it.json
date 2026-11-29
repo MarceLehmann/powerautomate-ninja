@@ -1160,7 +1160,7 @@
           "In Power Automate non richiedono alcuna connessione"
         ],
         "erklaerungen": [
-          "Adobe PDF Services, Encodian, Muhimbi e Cloudmersive offrono quote gratuite. I loro connettori in Power Automate sono però per lo più premium, quindi può servire comunque una licenza premium.",
+          "Il tip distingue l’offerta gratuita del servizio dalla licenza del connettore. Cita Adobe PDF Services, Encodian, Nutrient Document Converter (in precedenza Muhimbi PDF) e Cloudmersive.",
           "",
           ""
         ]
@@ -1272,7 +1272,7 @@
     },
     "100": {
       "quiz": {
-        "frage": "A cosa servono i due ? in outputs('Compose')?[variables('InputValue')]?['Title']?",
+        "frage": "A cosa servono i due ? in outputs('Status_Options')?[outputs('Input_Value')]?['Title']?",
         "antworten": [
           "Evitano un errore se la chiave è sconosciuta",
           "Segnano i valori come input facoltativi",
@@ -1287,7 +1287,7 @@
       "lernziel": "Sostituisci le ramificazioni con una ricerca in un oggetto JSON.",
       "thema": "JSON e conversione dei dati",
       "titel": "Oggetto JSON invece di Switch",
-      "kurztext": "Uno Switch con una dozzina di casi o condizioni su tre livelli è difficile da leggere, e per ogni nuovo caso cambi la struttura del flusso. Spesso si tratta solo di cercare un valore per una chiave. Per questo salvi in un'azione Componi un oggetto JSON con tutti i casi, per esempio A, B e C, ciascuno con titolo e descrizione. Il valore giusto lo ottieni con un'espressione come outputs('Compose')?[variables('InputValue')]?['Title']. I due punti interrogativi evitano un errore se la chiave o il campo mancano. Con coalesce() imposti un valore sostitutivo per le chiavi sconosciute. I nuovi casi li aggiungi nel JSON, il flusso resta uguale.",
+      "kurztext": "Uno Switch con una dozzina di casi o condizioni su tre livelli è difficile da leggere, e per ogni nuovo caso cambi la struttura del flusso. Spesso si tratta solo di cercare un valore per una chiave. Per questo salvi in un'azione Componi un oggetto JSON con tutti i casi, per esempio A, B e C, ciascuno con titolo e descrizione. Il valore giusto lo ottieni con un'espressione come outputs('Status_Options')?[outputs('Input_Value')]?['Title']. I due punti interrogativi evitano un errore se la chiave o il campo mancano. Con coalesce() imposti un valore sostitutivo per le chiavi sconosciute. I nuovi casi li aggiungi nel JSON, il flusso resta uguale.",
       "wann_ja": "Quando uno Switch cerca solo valori: stati, testi, indirizzi o impostazioni per ambiente.",
       "wann_nein": "Quando i casi devono attivare azioni diverse. Allora Switch resta lo strumento giusto.",
       "fehler": "Non gestire le chiavi sconosciute. Senza coalesce() null prosegue e si nota solo molto più tardi.",
@@ -1872,7 +1872,7 @@
       "lernziel": "Eviti che i caratteri speciali rompano filtri e chiamate.",
       "thema": "Espressioni",
       "titel": "Codificare correttamente apostrofi e caratteri speciali",
-      "kurztext": "I caratteri speciali nei valori rompono query e richieste, perché il flusso li legge come parte della sintassi. Quale soluzione va bene dipende da dove va il valore. In un filtro OData come Title eq 'Tom's Diner' l'apostrofo chiude il testo troppo presto. Lo raddoppi con replace(variables('varTitle'),'''','''''') e nella query compare 'Tom''s Diner'. Per i valori in un URL usi encodeUriComponent(), che trasforma spazi, punti interrogativi e apostrofi in codici percentuali. I valori codificati che arrivano da fuori li rileggi con decodeUriComponent(). Per il testo nel body di una richiesta JSON costruisci l'oggetto con setProperty() e json(). Allora il flusso neutralizza da solo virgolette, backslash e a capo.",
+      "kurztext": "I caratteri speciali nei valori rompono query e richieste, perché il flusso li legge come parte della sintassi. Quale soluzione va bene dipende da dove va il valore. In un filtro OData come Title eq 'Tom's Diner' l'apostrofo chiude il testo troppo presto. Lo raddoppi con replace() e nella query compare 'Tom''s Diner'. Per i valori in un URL usi encodeUriComponent(), che trasforma spazi, punti interrogativi e apostrofi in codici percentuali. I valori codificati che arrivano da fuori li rileggi con decodeUriComponent(). Per il testo nel body di una richiesta JSON costruisci l'oggetto con setProperty() e json(). Allora il flusso neutralizza da solo virgolette, backslash e a capo.",
       "wann_ja": "Quando nomi, titoli o testo libero finiscono in filtri, URL o richieste JSON.",
       "wann_nein": "Quando il valore viene solo mostrato o scritto in un campo e non fa mai parte di una query o di un URL.",
       "fehler": "Usare encodeUriComponent() in un filtro OData. Codifica anche la sintassi e la query fallisce.",
