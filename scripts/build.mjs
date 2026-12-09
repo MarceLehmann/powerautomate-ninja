@@ -757,7 +757,7 @@ ${TF(`<h1 id="h1">Über das Dojo</h1>
 <li>Die Gürtelprüfung ordnet dich ein. Der Lizenz-Check gibt eine erste Einschätzung und verweist auf die Prüfung vorhandener Nutzungsrechte.</li>
 </ul>
 <h2>Woher die Inhalte kommen</h2>
-<p>Alle Fragen stammen aus den wöchentlichen Tipps von Marcel Lehmann auf powerplatformtip.com. Ins Dojo kommen nur Tipps, die nach der letzten Durchsicht aktuell sind. Lizenzangaben und Zahlen zu Limits stützen sich auf Microsoft Learn, mit Link auf jeder Seite. Ist eine Erklärung hier falsch, wird zuerst der Tipp korrigiert und danach das Dojo.</p>
+<p>Alle Fragen stammen aus den Tipps auf powerplatformtip.com, fast alle aus den wöchentlichen #PowerPlatformTips von Marcel Lehmann, einzelne aus dort vorgestellten Community-Beiträgen. Ins Dojo kommen nur Tipps, die nach der letzten Durchsicht aktuell sind. Lizenzangaben und Zahlen zu Limits stützen sich auf Microsoft Learn, mit Link auf jeder Seite. Ist eine Erklärung hier falsch, wird zuerst der Tipp korrigiert und danach das Dojo.</p>
 <p>Aufrufe werden ohne Cookies gezählt, gespeichert werden nur Summen ohne Personenbezug. Die Anfrage enthält den Seitenpfad und Seitentitel, aber keine Query-Zeichenfolge und kein Fragment. Einzelheiten stehen im <a href="../datenschutz/">Datenschutz</a>.</p>
 <h2>Was das Dojo nicht ist</h2>
 <p>Kein Angebot von Microsoft, keine Zertifizierung und keine Lizenzberatung im Einzelfall. Die Gürtel sind eine Lernhilfe dieser Seite.</p>
@@ -775,7 +775,7 @@ ${TF(`<h1 id="h1">Über das Dojo</h1>
 <li>The belt exam tells you where you stand. The license check gives an initial assessment and points you to checking existing usage rights.</li>
 </ul>
 <h2>Where the content comes from</h2>
-<p>All questions come from the weekly tips by Marcel Lehmann on powerplatformtip.com. Only tips that are current after the last review make it into the dojo. License statements and limit numbers are based on Microsoft Learn, with a link on every page. If an explanation here is wrong, the tip is corrected first and the dojo after that.</p>
+<p>All questions come from the tips on powerplatformtip.com, almost all from the weekly #PowerPlatformTips by Marcel Lehmann, a few from community posts featured there. Only tips that are current after the last review make it into the dojo. License statements and limit numbers are based on Microsoft Learn, with a link on every page. If an explanation here is wrong, the tip is corrected first and the dojo after that.</p>
 <p>Visits are counted without cookies; only totals without personal identifiers are stored. The request includes the page path and page title, but no query string or fragment. See the <a href="../datenschutz/">privacy notice</a> for details.</p>
 <h2>What the dojo is not</h2>
 <p>Not a Microsoft offering, not a certification and no licensing advice for individual cases. The belts are a learning aid of this website.</p>
