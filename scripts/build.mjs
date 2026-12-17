@@ -469,7 +469,6 @@ function baueStart() {
 </section>
 <section class="block" aria-labelledby="h-lizenz"><div class="wrap sektion--eng">
   <div class="lcheck">
-    <span class="label">${TF('Lizenz-Check, Frage 1 von {n}', 'License check, question 1 of {n}', { n: lq.length })}</span>
     <h2 id="h-lizenz">${T('Reicht die Lizenz aus Microsoft 365 für deinen Flow?', 'Is the license from Microsoft 365 enough for your flow?')}</h2>
     <p class="lcheck__frage">${esc(q1.frage)}</p>
     <ul class="antworten antworten--drei">${q1.optionen.map((o, i) => `<li><a class="antwort" href="premium/?q1=${o.v}#q2"><span class="antwort__b" aria-hidden="true">${BUCHST[i]}</span><span>${esc(o.text)}</span></a></li>`).join('')}</ul>
@@ -491,7 +490,6 @@ function baueStart() {
   ${t ? quizKarte(t, '', 'p') : `<p class="leer-hinweis">${T('Die erste Technik des Tages folgt.', 'The first technique of the day is coming soon.')}</p>`}
 </div></section>
 <section class="block" aria-labelledby="h-pfad"><div class="wrap sektion--eng">
-  <span class="label">${T('Der Gürtelweg', 'The belt path')}</span>
   <h2 id="h-pfad">${T('Sieben Gürtel, vom ersten Test bis zur Architektur', 'Seven belts, from the first test to architecture')}</h2>
   ${guertelpfadHtml('')}
   <p class="knopf-reihe"><a class="knopf" href="techniken/">${T('Alle Techniken ansehen', 'See all techniques')}</a></p>

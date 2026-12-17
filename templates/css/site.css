@@ -377,3 +377,9 @@ html.js .aufloesung-block:not(.offen) { display: none; }
 @media (min-width: 720px) { .guertel-kopf__tusch .tusch { width: 90px; height: 120px; } }
 [data-guertel-nr] > .tusch .t-guertel, [data-guertel-nr] > .tusch .t-guertel-enden { fill: var(--k); }
 .tusch--404 { display: block; width: 90px; height: 120px; margin-bottom: .5rem; }
+
+/* Design-Audit 17.12.2026: Tippflaechen mindestens 44 px, Logo-Text bricht mobil um statt den Sprachumschalter zu ueberdecken */
+.krumen a { min-height: 44px; }
+.fuss li a { min-height: 44px; }
+.fuss__dojos a, .weiter-dojo-liste a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 599px) { .marke__text b { white-space: normal; } }
