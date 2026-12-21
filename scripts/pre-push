@@ -13,3 +13,4 @@ if grep -q 'content="testphase"' index.html 2>/dev/null; then
   exit 0
 fi
 node scripts/links.mjs --livegang || { echo "Push abgebrochen: Im Ordner liegt noch ein Vorschau-Build. Erst node scripts/build.mjs --produktion."; exit 1; }
+node scripts/check-canonicals.mjs . || { echo "Push abgebrochen: Canonical-Pruefung fehlgeschlagen."; exit 1; }

@@ -41,6 +41,10 @@ jobs:
           test -f _site/index.html
           test -f _site/CNAME
           ls _site
+      # Canonical-Pruefung (21.12.2026): jede indexierbare Seite hat genau einen Canonical auf sich selbst,
+      # Weiterleitungsseiten sind noindex, Sitemap-URLs sind indexierbar. Fehler stoppen den Deploy.
+      - name: Check canonicals
+        run: node scripts/check-canonicals.mjs _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
