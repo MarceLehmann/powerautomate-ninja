@@ -208,7 +208,8 @@
     "{n} Frage": "{n} question",
     "{n} Fragen": "{n} questions",
     "{tk} mit eigener Seite, {fr} in der Gürtelprüfung.": "{tk} avec leur propre page, {fr} dans l'examen de ceinture.",
-    "{tk} mit eigener Seite, {fr} in der Meisterprüfung.": "{tk} avec leur propre page, {fr} dans l'examen de maître."
+    "{tk} mit eigener Seite, {fr} in der Meisterprüfung.": "{tk} avec leur propre page, {fr} dans l'examen de maître.",
+    "Termine und Anmeldung findest du auf der Kursseite.": "Les dates et l'inscription se trouvent sur la page du cours."
   },
   "js": {
     "Hellmodus": "Mode clair",
@@ -282,7 +283,9 @@
     "Bisher kein Premium-Merkmal. Ob eine Microsoft-365-Lizenz reicht, hängt noch an diesen Punkten:": "Jusqu'ici aucune caractéristique premium. Savoir si une licence Microsoft 365 suffit dépend encore de ces points :",
     "Kein Premium-Merkmal gewählt. Dafür reicht in der Regel eine Microsoft-365-Lizenz mit Power-Automate-Nutzungsrechten.": "Aucune caractéristique premium choisie. Pour cela, une licence Microsoft 365 avec droits d'utilisation Power Automate suffit en général.",
     "Welche Lizenz hast du schon? Je nach Kontext können Power Automate Premium (pro Person), Process (pro Flow oder Flow-Gruppe, ersetzt den früheren Per-Flow-Plan), Power Apps Premium oder Nutzungsrechte etwa aus Dynamics 365 passen.": "Quelle licence as-tu déjà ? Selon le contexte, Power Automate Premium (par personne), Process (par flux ou groupe de flux, remplace l'ancien plan par flux), Power Apps Premium ou des droits d'utilisation issus par exemple de Dynamics 365 peuvent convenir.",
-    "Prüfe die Nutzungsrechte in deinem Tenant oder frage deine IT oder deinen Microsoft-Partner.": "Vérifie les droits d'utilisation dans ton tenant ou demande à ton service informatique ou à ton partenaire Microsoft."
+    "Prüfe die Nutzungsrechte in deinem Tenant oder frage deine IT oder deinen Microsoft-Partner.": "Vérifie les droits d'utilisation dans ton tenant ou demande à ton service informatique ou à ton partenaire Microsoft.",
+    "Der nächste Kurs startet am {datum}, Anmeldung auf der Kursseite.": "Le prochain cours commence le {datum}, l'inscription se fait sur la page du cours.",
+    "Termine und Anmeldung findest du auf der Kursseite.": "Les dates et l'inscription se trouvent sur la page du cours."
   },
   "guertel": [
     {

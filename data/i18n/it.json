@@ -207,7 +207,8 @@
     "{n} Frage": "{n} domanda",
     "{n} Fragen": "{n} domande",
     "{tk} mit eigener Seite, {fr} in der Gürtelprüfung.": "{tk} con pagina propria, {fr} nell'esame di cintura.",
-    "{tk} mit eigener Seite, {fr} in der Meisterprüfung.": "{tk} con pagina propria, {fr} nell'esame da maestro."
+    "{tk} mit eigener Seite, {fr} in der Meisterprüfung.": "{tk} con pagina propria, {fr} nell'esame da maestro.",
+    "Termine und Anmeldung findest du auf der Kursseite.": "Date e iscrizione si trovano sulla pagina del corso."
   },
   "js": {
     "Hellmodus": "Modalità chiara",
@@ -281,7 +282,9 @@
     "Bisher kein Premium-Merkmal. Ob eine Microsoft-365-Lizenz reicht, hängt noch an diesen Punkten:": "Finora nessuna caratteristica premium. Se basta una licenza Microsoft 365 dipende ancora da questi punti:",
     "Kein Premium-Merkmal gewählt. Dafür reicht in der Regel eine Microsoft-365-Lizenz mit Power-Automate-Nutzungsrechten.": "Nessuna caratteristica premium scelta. Di norma basta una licenza Microsoft 365 con diritti di utilizzo di Power Automate.",
     "Welche Lizenz hast du schon? Je nach Kontext können Power Automate Premium (pro Person), Process (pro Flow oder Flow-Gruppe, ersetzt den früheren Per-Flow-Plan), Power Apps Premium oder Nutzungsrechte etwa aus Dynamics 365 passen.": "Quale licenza hai già? A seconda del contesto possono andare bene Power Automate Premium (per persona), Process (per flusso o gruppo di flussi, sostituisce il precedente piano per flusso), Power Apps Premium o diritti di utilizzo, ad esempio da Dynamics 365.",
-    "Prüfe die Nutzungsrechte in deinem Tenant oder frage deine IT oder deinen Microsoft-Partner.": "Controlla i diritti di utilizzo nel tuo tenant oppure chiedi al tuo reparto IT o al tuo partner Microsoft."
+    "Prüfe die Nutzungsrechte in deinem Tenant oder frage deine IT oder deinen Microsoft-Partner.": "Controlla i diritti di utilizzo nel tuo tenant oppure chiedi al tuo reparto IT o al tuo partner Microsoft.",
+    "Der nächste Kurs startet am {datum}, Anmeldung auf der Kursseite.": "Il prossimo corso inizia il {datum}, l'iscrizione è sulla pagina del corso.",
+    "Termine und Anmeldung findest du auf der Kursseite.": "Date e iscrizione si trovano sulla pagina del corso."
   },
   "guertel": [
     {

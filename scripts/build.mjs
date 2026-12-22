@@ -509,13 +509,28 @@ const KURS_NAME = () => TF('{kurs} der Power Platform Academy', 'Power Automate 
 // Kursstatus wie auf der Kursseite der Academy (17.10.2026: «Auf die Warteliste», «Neue Termine folgen in Kürze»), Feld kurs_status in
 // site.config.json. Steuert jede Kurszeile (Technik-Seiten, Gürtelprüfung). Sobald Termine buchbar sind: "termine". Gleiche Regel in copilot-ninja.
 const KURS_LINK_NAME = () => T(CFG.kurs_name, 'Power Automate live course');
-const kursStatusSatz = () => CFG.kurs_status === 'warteliste'
+// Seit 22.12.2026: Status und Termine kommen aus der Kursquelle (startDate im JSON-LD der Academy-Kursseite), nicht mehr nur aus
+// site.config.json. Gibt es einen kuenftigen Start, gilt "termine". Die Warteliste aus der Konfiguration gilt nur, wenn die Quelle
+// gelesen wurde und keinen kuenftigen Start nennt. Ist die Quelle nicht erreichbar, steht der neutrale Satz (stimmt immer).
+// Die Gürtelprüfung waehlt den naechsten Start erst im Browser (pool.json kurs.starts), damit der Satz nach dem Start nicht veraltet.
+const KURS_STARTS = await (async () => {
+  try {
+    const r = await fetch(CFG.kurs_url, { signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const html = await r.text();
+    return [...new Set([...html.matchAll(/"startDate"\s*:\s*"(\d{4}-\d{2}-\d{2})/g)].map(m => m[1]))].sort();
+  } catch (e) { console.warn(`Kursquelle nicht lesbar (${CFG.kurs_url}): ${e.message}. Neutraler Kurssatz.`); return null; }
+})();
+const KURS_HEUTE = new Date().toISOString().slice(0, 10);
+const KURS_KUENFTIG = (KURS_STARTS || []).filter(d => d >= KURS_HEUTE);
+const KURS_STATUS = KURS_KUENFTIG.length ? 'termine' : KURS_STARTS === null ? 'unbekannt' : CFG.kurs_status;
+const kursStatusSatz = () => KURS_STATUS === 'warteliste'
   ? T('Die nächsten Termine stehen noch nicht fest, auf der Kursseite setzt du dich auf die Warteliste.', 'The next dates are not set yet, you can join the waiting list on the course page.')
   : T('Termine und Anmeldung findest du auf der Kursseite.', 'Dates and registration are on the course page.');
 // Kurszeile der gemeinsamen Dojo-Vorlage (UX-Review 17.10.2026, Q12): gleicher Satzbau wie copilot.ninja, unter «Nächste Technik»
 function kursZeile(stelle) {
   const link = `<a href="${esc(kursUrl(stelle))}" rel="noopener">${esc(KURS_LINK_NAME())}</a>`;
-  return `<p class="kurs-zeile" data-kurs-status="${esc(CFG.kurs_status)}">${TF('Lieber mit Begleitung weiter? Der {link} der Power Platform Academy läuft über vier Wochen. ', 'Prefer to continue with guidance? The {link} (in German) at the Power Platform Academy runs over four weeks. ', { link })}${kursStatusSatz()}</p>`;
+  return `<p class="kurs-zeile" data-kurs-status="${esc(KURS_STATUS)}">${TF('Lieber mit Begleitung weiter? Der {link} der Power Platform Academy läuft über vier Wochen. ', 'Prefer to continue with guidance? The {link} (in German) at the Power Platform Academy runs over four weeks. ', { link })}${kursStatusSatz()}</p>`;
 }
 
 function filterHtml() {
@@ -892,7 +907,7 @@ function baueDaten() {
   schreibe(`assets/data/tag${sfx}.json`, JSON.stringify({ start: daten.tag_start, eintraege: folge.map(t => ({ k: t.schluessel, slug: t.slug, titel: t.titel_de, g: t.guertel, lizenz: t.lizenz, start: FUER_START(t), frage: t.quiz.frage, antworten: t.quiz.antworten })) }));
   const pool = POOL.map(t => ({ k: t.schluessel, g: t.guertel, frage: t.quiz.frage, antworten: t.quiz.antworten, richtig: t.quiz.richtig_index, erkl: (t.quiz.erklaerungen || [])[t.quiz.richtig_index] || '', url: t.seite ? `techniken/${t.slug}/` : mitUtm(t.tipp_url, `pruefung-${t.tipp_nr || 'artikel'}`), tipp: mitUtm(t.tipp_url, `pruefung-${t.tipp_nr || 'artikel'}`), titel: t.seite ? t.titel_de : tippLabel(t), tipp_label: tippLabel(t), seite: !!t.seite }));
   const guertel = GUERTEL.map(g => ({ nr: g.nr, farbe: g.farbe, name: g.name, akk: g.akk, satz: GURT_IM_SATZ(g), kurz: g.kurz, leitwort: g.leitwort, kann: g.kannst_du, hex: g.hex, naechste: SEITEN.filter(t => t.guertel === g.nr).slice(0, 3).map(t => ({ titel: t.titel_de, url: `techniken/${t.slug}/` })) }));
-  schreibe(`assets/data/pool${sfx}.json`, JSON.stringify({ base: BL(), kurz: KURZ_BASIS + (L === 'de' ? '' : `/${L}`), je_guertel: PRUEF_JE_GUERTEL, richtig_praefix: T('Richtig', 'Correct'), dojo: { mentoring: POWERPLATFORM_MENTORING(), anmelden: POWERPLATFORM_MENTORING() + 'anmelden/', finden: POWERPLATFORM_MENTORING() + 'finden/' }, kurs: { einstieg: kursUrl('pruefung-einstieg'), fortgeschritten: kursUrl('pruefung-fortgeschritten'), name: KURS_NAME(), link_name: KURS_LINK_NAME(), status: CFG.kurs_status, status_satz: kursStatusSatz() }, guertel, fragen: pool }));
+  schreibe(`assets/data/pool${sfx}.json`, JSON.stringify({ base: BL(), kurz: KURZ_BASIS + (L === 'de' ? '' : `/${L}`), je_guertel: PRUEF_JE_GUERTEL, richtig_praefix: T('Richtig', 'Correct'), dojo: { mentoring: POWERPLATFORM_MENTORING(), anmelden: POWERPLATFORM_MENTORING() + 'anmelden/', finden: POWERPLATFORM_MENTORING() + 'finden/' }, kurs: { einstieg: kursUrl('pruefung-einstieg'), fortgeschritten: kursUrl('pruefung-fortgeschritten'), name: KURS_NAME(), link_name: KURS_LINK_NAME(), status: KURS_STATUS, status_satz: kursStatusSatz(), starts: KURS_KUENFTIG }, guertel, fragen: pool }));
 
   const montag = (() => { const d = new Date(DATUM + 'T00:00:00Z'); do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() !== 1); return d.toISOString().slice(0, 10).replace(/-/g, ''); })();
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//KMUpower//Power Platform Dojo//${L.toUpperCase()}`, 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', `UID:flow-dojo-montag${L === 'de' ? '' : `-${L}`}@kmupower.com`,

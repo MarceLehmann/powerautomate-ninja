@@ -6,6 +6,13 @@
   'use strict';
   var F = window.FlowDojo, d = document, R = F ? F.R : (d.documentElement.getAttribute('data-r') || '');
   var LR = F ? F.LR : R, tx = F ? F.tx : function (de) { return de; }, txf = F ? F.txf : function (de) { return de; }, SFX = F ? F.SFX : '';
+  /* Kurssatz: naechster Start aus pool.json (Kursquelle), erst hier mit dem heutigen Datum gewaehlt, damit er nach dem Start nicht veraltet */
+  function kursSatz() {
+    var k = (daten && daten.kurs) || {}, heute = F ? F.heuteIso() : new Date().toISOString().slice(0, 10);
+    var naechster = (k.starts || []).filter(function (s) { return s >= heute; })[0];
+    if (naechster) return txf('Der nächste Kurs startet am {datum}, Anmeldung auf der Kursseite.', 'The next course starts on {datum}, registration is on the course page.', { datum: F ? F.datumCH(naechster) : naechster });
+    return k.status === 'warteliste' ? (k.status_satz || '') : tx('Termine und Anmeldung findest du auf der Kursseite.', 'Dates and registration are on the course page.');
+  }
   var box = d.querySelector('[data-pruefung]'), start = d.querySelector('[data-pruefung-start]');
   if (!box || !start || !F) return;
   var esc = F.esc, BUCHST = ['A', 'B', 'C'], daten = null, fragen = [], idx = 0, log = [], falsch = {}, bildUrl = null, gezaehlt = false, zaehlLauf = 0;
@@ -109,7 +116,7 @@
         '<button type="button" class="knopf knopf--klein" data-text-kopieren>' + tx('Text kopieren', 'Copy text') + '</button></div>' : '') +
       '<div class="knopf-reihe"><a class="knopf" href="' + LR + 'kalender/montag.ics" download>' + tx('Jeden Montag eine Frage im Kalender', 'A question in your calendar every Monday') + '</a><button type="button" class="knopf knopf--leise" data-nochmal>' + tx('Prüfung neu starten', 'Restart the exam') + '</button></div>' +
       /* Kurszeile an den Kursstatus gekoppelt (UX-Review 17.10.2026 Q10): Status und Satz kommen aus site.config.json ueber pool.json */
-      '<p class="kurs-zeile" data-kurs-status="' + esc(daten.kurs.status || '') + '">' + (res <= 3 ? tx('Grundlagen mit Begleitung lernen? Der ', 'Learn the basics with guidance? The ') : tx('Error Handling und Scopes mit Begleitung vertiefen? Der ', 'Go deeper into error handling and scopes with guidance? The ')) + '<a href="' + esc(kurs) + '" rel="noopener">' + esc(daten.kurs.link_name || daten.kurs.name) + '</a>' + tx(' der Power Platform Academy läuft über vier Wochen. ', ' (in German) at the Power Platform Academy runs over four weeks. ') + esc(daten.kurs.status_satz || '') + '</p>' +
+      '<p class="kurs-zeile" data-kurs-status="' + esc(daten.kurs.status || '') + '">' + (res <= 3 ? tx('Grundlagen mit Begleitung lernen? Der ', 'Learn the basics with guidance? The ') : tx('Error Handling und Scopes mit Begleitung vertiefen? Der ', 'Go deeper into error handling and scopes with guidance? The ')) + '<a href="' + esc(kurs) + '" rel="noopener">' + esc(daten.kurs.link_name || daten.kurs.name) + '</a>' + tx(' der Power Platform Academy läuft über vier Wochen. ', ' (in German) at the Power Platform Academy runs over four weeks. ') + esc(kursSatz()) + '</p>' +
       '</section>';
     var fbx = box.querySelector('.fortschritt'); if (fbx) fbx.style.setProperty('--n', fragen.length);
     var t2 = box.querySelector('#erg-titel'); if (t2) t2.focus();
