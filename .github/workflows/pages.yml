@@ -51,3 +51,32 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  deploy-cloudflare:
+    # Laeuft erst nach Umschaltung (Repo-Variable CF_PAGES_LIVE=true). Bis dahin liefert GitHub Pages aus.
+    if: ${{ vars.CF_PAGES_LIVE == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nur den gebauten Teil in _site kopieren
+        run: |
+          mkdir _site
+          rsync -a \
+            --exclude='.git' --exclude='.github' --exclude='.gitignore' \
+            --exclude='/data' --exclude='/scripts' --exclude='/templates' \
+            --exclude='/_recherche' --exclude='/node_modules' \
+            --exclude='/README*' --exclude='/CODEX_BERICHT.txt' --exclude='/review-browser*' \
+            --exclude='desktop.ini' --exclude='Thumbs.db' --exclude='/_site' \
+            ./ _site/
+          test -f _site/index.html
+          test -f _site/_headers
+          test -f _site/.well-known/security.txt
+          ls _site
+      - name: Check canonicals
+        run: node scripts/check-canonicals.mjs _site
+      - name: Deploy nach Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler@4 pages deploy _site --project-name=powerautomate-ninja --branch=main
