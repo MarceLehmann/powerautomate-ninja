@@ -533,10 +533,10 @@ const WORKSHOPS = await (async () => {
     const j = await r.json();
     const liste = [];
     for (const w of j.workshops || []) {
-      if (w.status !== 'upcoming' || w.priceLiveChf !== 0 || !w.url) continue;
+      if (w.status !== 'upcoming' || w.priceLiveChf !== 0 || !/^https:\/\/www\.powerplatformacademy\.online\//.test(w.url || '')) continue;
       for (const t of w.dates || []) if (t.isoDate && t.isoDate >= KURS_HEUTE) liste.push({ datum: t.isoDate, titel_de: (w.title || {}).de || '', titel_en: (w.title || {}).en || (w.title || {}).de || '', url: w.url, dauer: w.durationMinutes || 30 });
     }
-    return liste.filter(w => w.titel_de).sort((a, b) => a.datum.localeCompare(b.datum)).slice(0, 6);
+    return liste.filter(w => w.titel_de).sort((a, b) => a.datum.localeCompare(b.datum)); // alle kuenftigen Termine: gebaut wird nur beim Push
   } catch (e) { console.warn(`Workshop-Quelle nicht lesbar (${WORKSHOPS_URL}): ${e.message}. Keine Workshop-Zeile.`); return []; }
 })();
 const KURS_KUENFTIG = (KURS_STARTS || []).filter(d => d >= KURS_HEUTE);
