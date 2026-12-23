@@ -13,6 +13,13 @@
     if (naechster) return txf('Der nächste Kurs startet am {datum}, Anmeldung auf der Kursseite.', 'The next course starts on {datum}, registration is on the course page.', { datum: F ? F.datumCH(naechster) : naechster });
     return k.status === 'warteliste' ? (k.status_satz || '') : tx('Termine und Anmeldung findest du auf der Kursseite.', 'Dates and registration are on the course page.');
   }
+  /* Naechster Gratis-Workshop (Dojo-Plan 22.12.2026, Massnahme 4): ein naechster Schritt, darunter klein die Kurszeile. Termine aus pool.json (workshops.json der Academy), gewaehlt mit dem heutigen Datum */
+  function workshopBlock() {
+    var heute = F.heuteIso(), w = ((daten && daten.workshops) || []).filter(function (x) { return x.datum >= heute; })[0];
+    if (!w) return '';
+    return '<h3>' + tx('Dein nächster Schritt', 'Your next step') + '</h3><p>' + txf('Der nächste Gratis-Workshop: {titel}, am {datum}, {dauer} Minuten live online, auf Deutsch.', 'The next free workshop: {titel}, on {datum}, {dauer} minutes live online, in German.', { titel: '<a href="' + esc(w.url) + '" rel="noopener">' + esc(w.titel) + '</a>', datum: F.datumCH(w.datum), dauer: esc(w.dauer) }) + '</p>' +
+      '<p class="knopf-reihe"><a class="knopf knopf--primaer" href="' + esc(w.url) + '" rel="noopener">' + tx('Zum Workshop anmelden', 'Register for the workshop') + '</a></p>';
+  }
   var box = d.querySelector('[data-pruefung]'), start = d.querySelector('[data-pruefung-start]');
   if (!box || !start || !F) return;
   var esc = F.esc, BUCHST = ['A', 'B', 'C'], daten = null, fragen = [], idx = 0, log = [], falsch = {}, bildUrl = null, gezaehlt = false, zaehlLauf = 0;
@@ -115,6 +122,7 @@
         '<a class="knopf knopf--klein" href="https://www.linkedin.com/feed/?shareActive=true&amp;text=' + encodeURIComponent(text) + '" rel="noopener">' + tx('Auf LinkedIn teilen', 'Share on LinkedIn') + '</a>' +
         '<button type="button" class="knopf knopf--klein" data-text-kopieren>' + tx('Text kopieren', 'Copy text') + '</button></div>' : '') +
       '<div class="knopf-reihe"><a class="knopf" href="' + LR + 'kalender/montag.ics" download>' + tx('Jeden Montag eine Frage im Kalender', 'A question in your calendar every Monday') + '</a><button type="button" class="knopf knopf--leise" data-nochmal>' + tx('Prüfung neu starten', 'Restart the exam') + '</button></div>' +
+      workshopBlock() +
       /* Kurszeile an den Kursstatus gekoppelt (UX-Review 17.10.2026 Q10): Status und Satz kommen aus site.config.json ueber pool.json */
       '<p class="kurs-zeile" data-kurs-status="' + esc(daten.kurs.status || '') + '">' + (res <= 3 ? tx('Grundlagen mit Begleitung lernen? Der ', 'Learn the basics with guidance? The ') : tx('Error Handling und Scopes mit Begleitung vertiefen? Der ', 'Go deeper into error handling and scopes with guidance? The ')) + '<a href="' + esc(kurs) + '" rel="noopener">' + esc(daten.kurs.link_name || daten.kurs.name) + '</a>' + tx(' der Power Platform Academy läuft über vier Wochen. ', ' (in German) at the Power Platform Academy runs over four weeks. ') + esc(kursSatz()) + '</p>' +
       '</section>';

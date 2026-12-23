@@ -522,6 +522,23 @@ const KURS_STARTS = await (async () => {
   } catch (e) { console.warn(`Kursquelle nicht lesbar (${CFG.kurs_url}): ${e.message}. Neutraler Kurssatz.`); return null; }
 })();
 const KURS_HEUTE = new Date().toISOString().slice(0, 10);
+// Naechster Gratis-Workshop fuer das Pruefungsergebnis (Dojo-Plan 22.12.2026, Massnahme 4): Quelle workshops.json der Academy,
+// beim Bauen gelesen. Nur kuenftige Live-Termine mit Preis 0. Der Browser waehlt den naechsten Termin erst beim Anzeigen (pool.json
+// workshops), damit nach einem Termin der folgende erscheint. Quelle nicht erreichbar: keine Workshop-Zeile, die Kurszeile bleibt.
+const WORKSHOPS_URL = CFG.workshops_url || 'https://www.powerplatformacademy.online/workshops.json';
+const WORKSHOPS = await (async () => {
+  try {
+    const r = await fetch(WORKSHOPS_URL, { signal: AbortSignal.timeout(15000) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const j = await r.json();
+    const liste = [];
+    for (const w of j.workshops || []) {
+      if (w.status !== 'upcoming' || w.priceLiveChf !== 0 || !w.url) continue;
+      for (const t of w.dates || []) if (t.isoDate && t.isoDate >= KURS_HEUTE) liste.push({ datum: t.isoDate, titel_de: (w.title || {}).de || '', titel_en: (w.title || {}).en || (w.title || {}).de || '', url: w.url, dauer: w.durationMinutes || 30 });
+    }
+    return liste.filter(w => w.titel_de).sort((a, b) => a.datum.localeCompare(b.datum)).slice(0, 6);
+  } catch (e) { console.warn(`Workshop-Quelle nicht lesbar (${WORKSHOPS_URL}): ${e.message}. Keine Workshop-Zeile.`); return []; }
+})();
 const KURS_KUENFTIG = (KURS_STARTS || []).filter(d => d >= KURS_HEUTE);
 const KURS_STATUS = KURS_KUENFTIG.length ? 'termine' : KURS_STARTS === null ? 'unbekannt' : CFG.kurs_status;
 const kursStatusSatz = () => KURS_STATUS === 'warteliste'
@@ -907,7 +924,7 @@ function baueDaten() {
   schreibe(`assets/data/tag${sfx}.json`, JSON.stringify({ start: daten.tag_start, eintraege: folge.map(t => ({ k: t.schluessel, slug: t.slug, titel: t.titel_de, g: t.guertel, lizenz: t.lizenz, start: FUER_START(t), frage: t.quiz.frage, antworten: t.quiz.antworten })) }));
   const pool = POOL.map(t => ({ k: t.schluessel, g: t.guertel, frage: t.quiz.frage, antworten: t.quiz.antworten, richtig: t.quiz.richtig_index, erkl: (t.quiz.erklaerungen || [])[t.quiz.richtig_index] || '', url: t.seite ? `techniken/${t.slug}/` : mitUtm(t.tipp_url, `pruefung-${t.tipp_nr || 'artikel'}`), tipp: mitUtm(t.tipp_url, `pruefung-${t.tipp_nr || 'artikel'}`), titel: t.seite ? t.titel_de : tippLabel(t), tipp_label: tippLabel(t), seite: !!t.seite }));
   const guertel = GUERTEL.map(g => ({ nr: g.nr, farbe: g.farbe, name: g.name, akk: g.akk, satz: GURT_IM_SATZ(g), kurz: g.kurz, leitwort: g.leitwort, kann: g.kannst_du, hex: g.hex, naechste: SEITEN.filter(t => t.guertel === g.nr).slice(0, 3).map(t => ({ titel: t.titel_de, url: `techniken/${t.slug}/` })) }));
-  schreibe(`assets/data/pool${sfx}.json`, JSON.stringify({ base: BL(), kurz: KURZ_BASIS + (L === 'de' ? '' : `/${L}`), je_guertel: PRUEF_JE_GUERTEL, richtig_praefix: T('Richtig', 'Correct'), dojo: { mentoring: POWERPLATFORM_MENTORING(), anmelden: POWERPLATFORM_MENTORING() + 'anmelden/', finden: POWERPLATFORM_MENTORING() + 'finden/' }, kurs: { einstieg: kursUrl('pruefung-einstieg'), fortgeschritten: kursUrl('pruefung-fortgeschritten'), name: KURS_NAME(), link_name: KURS_LINK_NAME(), status: KURS_STATUS, status_satz: kursStatusSatz(), starts: KURS_KUENFTIG }, guertel, fragen: pool }));
+  schreibe(`assets/data/pool${sfx}.json`, JSON.stringify({ base: BL(), kurz: KURZ_BASIS + (L === 'de' ? '' : `/${L}`), je_guertel: PRUEF_JE_GUERTEL, richtig_praefix: T('Richtig', 'Correct'), dojo: { mentoring: POWERPLATFORM_MENTORING(), anmelden: POWERPLATFORM_MENTORING() + 'anmelden/', finden: POWERPLATFORM_MENTORING() + 'finden/' }, kurs: { einstieg: kursUrl('pruefung-einstieg'), fortgeschritten: kursUrl('pruefung-fortgeschritten'), name: KURS_NAME(), link_name: KURS_LINK_NAME(), status: KURS_STATUS, status_satz: kursStatusSatz(), starts: KURS_KUENFTIG }, workshops: WORKSHOPS.map(w => ({ datum: w.datum, titel: L === 'en' ? w.titel_en : w.titel_de, url: mitUtm(w.url, 'pruefung-workshop'), dauer: w.dauer })), guertel, fragen: pool }));
 
   const montag = (() => { const d = new Date(DATUM + 'T00:00:00Z'); do d.setUTCDate(d.getUTCDate() + 1); while (d.getUTCDay() !== 1); return d.toISOString().slice(0, 10).replace(/-/g, ''); })();
   const ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', `PRODID:-//KMUpower//Power Platform Dojo//${L.toUpperCase()}`, 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'BEGIN:VEVENT', `UID:flow-dojo-montag${L === 'de' ? '' : `-${L}`}@kmupower.com`,

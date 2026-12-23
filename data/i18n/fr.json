@@ -285,7 +285,10 @@
     "Welche Lizenz hast du schon? Je nach Kontext können Power Automate Premium (pro Person), Process (pro Flow oder Flow-Gruppe, ersetzt den früheren Per-Flow-Plan), Power Apps Premium oder Nutzungsrechte etwa aus Dynamics 365 passen.": "Quelle licence as-tu déjà ? Selon le contexte, Power Automate Premium (par personne), Process (par flux ou groupe de flux, remplace l'ancien plan par flux), Power Apps Premium ou des droits d'utilisation issus par exemple de Dynamics 365 peuvent convenir.",
     "Prüfe die Nutzungsrechte in deinem Tenant oder frage deine IT oder deinen Microsoft-Partner.": "Vérifie les droits d'utilisation dans ton tenant ou demande à ton service informatique ou à ton partenaire Microsoft.",
     "Der nächste Kurs startet am {datum}, Anmeldung auf der Kursseite.": "Le prochain cours commence le {datum}, l'inscription se fait sur la page du cours.",
-    "Termine und Anmeldung findest du auf der Kursseite.": "Les dates et l'inscription se trouvent sur la page du cours."
+    "Termine und Anmeldung findest du auf der Kursseite.": "Les dates et l'inscription se trouvent sur la page du cours.",
+    "Dein nächster Schritt": "Ton prochain pas",
+    "Der nächste Gratis-Workshop: {titel}, am {datum}, {dauer} Minuten live online, auf Deutsch.": "Le prochain atelier gratuit : {titel}, le {datum}, {dauer} minutes en direct en ligne, en allemand.",
+    "Zum Workshop anmelden": "S'inscrire à l'atelier"
   },
   "guertel": [
     {
