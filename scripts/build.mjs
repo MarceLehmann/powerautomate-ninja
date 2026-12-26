@@ -15,6 +15,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { seoNachbearbeitung } from './seo-nachbearbeitung.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CFG = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.config.json'), 'utf8'));
@@ -88,6 +89,7 @@ function tageZwischen(a, b) { return Math.round((Date.parse(b + 'T00:00:00Z') - 
 function woerter(s) { return String(s || '').trim().split(/\s+/).filter(Boolean).length; }
 function schreibe(rel, inhalt) {
   if (MODUS === 'pruefen') return;
+  if (/\.html$/.test(rel)) inhalt = seoNachbearbeitung(inhalt, rel);
   const ziel = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(ziel), { recursive: true });
   fs.writeFileSync(ziel, inhalt);
