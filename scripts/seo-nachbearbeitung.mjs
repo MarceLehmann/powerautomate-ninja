@@ -3,18 +3,28 @@
 // bereits gebaute Ausgabe angewendet werden. Idempotent.
 //  1. Title hoechstens 60 Zeichen: Suffix entfaellt, wenn er den Title ueber 60 bringt; ist der Title auch ohne Suffix
 //     zu lang oder endet auf «…», wird an der Wortgrenze ohne «…» gekuerzt.
-//  2. Description hoechstens 160 Zeichen: sonst an der Wortgrenze auf hoechstens 155 kuerzen, ohne «…».
+//  2. Description ueber 160 Zeichen oder mit «…» am Ende: auf hoechstens 155 kuerzen, zuerst am Satzende, sonst an der
+//     Wortgrenze ohne Fuellwort am Ende (3erreview 26.12.2026).
 //  3. Indexierbare Seiten mit Description bekommen <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1">.
 export const SEO_CFG = { suffixe: [' | Flow Dojo, powerautomate.ninja', ' | Flow Dojo'], technikPraefix: '', technikPfad: /^(?:(?:en|fr|it)\/)?techniken\/[^/]+\/index\.html$/ };
 const ROBOTS = '<meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1">';
-const dec = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const dec = (s) => s.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (m, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&');
 const enc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const FUELL = new Set('a an the and or of for to in on at by with from via as is are your you only after und oder für mit von zu im am auf aus bei ohne über der die das den dem des ein eine einen einem einer dein deine nur et ou de du des le la les un une pour avec sur dans en au aux sous forme e o di del della il lo gli un una per con su nel nella al ai'.split(' '));
 function wortgrenze(s, max) {
   s = s.replace(/…$/, '').trimEnd();
   if (s.length <= max) return s;
-  let c = s.slice(0, max);
-  if (!/\s/.test(s[max])) c = c.replace(/\s+\S*$/, '');
-  return c.replace(/[\s,;:]+$/, '');
+  const chars = Array.from(s);
+  let c = chars.slice(0, max).join('');
+  const satz = Math.max(c.lastIndexOf('. '), c.lastIndexOf('! '), c.lastIndexOf('? '));
+  if (satz >= max * 0.6) return c.slice(0, satz + 1);
+  if (!/\s/.test(chars[max] || ' ')) c = c.replace(/\s+\S*$/, '');
+  for (let i = 0; i < 3; i++) {
+    c = c.replace(/[\s,;:(–-]+$/, '');
+    const w = c.split(/\s+/);
+    if (w.length > 3 && FUELL.has(w[w.length - 1].toLowerCase())) c = w.slice(0, -1).join(' ');
+  }
+  return c.replace(/[\s,;:(–-]+$/, '');
 }
 function ersetzeMeta(html, attr, alt, neu) {
   return html.split(`${attr}="${enc(alt)}">`).join(`${attr}="${enc(neu)}">`);
@@ -45,7 +55,7 @@ export function seoNachbearbeitung(html, rel = '') {
   const dm = html.match(/<meta name="description" content="([^"]*)">/);
   if (dm) {
     const alt = dec(dm[1]);
-    if (alt.length > 160) {
+    if (alt.length > 160 || alt.endsWith('…')) {
       const neu = wortgrenze(alt, 155);
       html = html.replace(dm[0], `<meta name="description" content="${enc(neu)}">`);
       for (const a of ['<meta property="og:description" content', '<meta name="twitter:description" content']) html = ersetzeMeta(html, a, alt, neu);
